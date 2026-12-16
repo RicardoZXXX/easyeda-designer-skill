@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EasyEDA Designer 离线电路模型 v1",
+  "description": "每个声明的引脚必须且只能归属一个网络。位号、网络名的唯一性与端点引用由 scripts/validation/netlist.py 进一步校验。",
+  "type": "object",
+  "required": ["project", "components", "nets"],
+  "additionalProperties": false,
+  "properties": {
+    "project": {
+      "type": "object",
+      "required": ["name"],
+      "additionalProperties": false,
+      "properties": { "name": { "$ref": "#/$defs/label" } }
+    },
+    "components": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["ref", "value", "footprint", "pins"],
+        "additionalProperties": false,
+        "properties": {
+          "ref": { "$ref": "#/$defs/id" },
+          "value": { "$ref": "#/$defs/label" },
+          "footprint": { "$ref": "#/$defs/label" },
+          "pins": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "$ref": "#/$defs/id" }
+          }
+        }
+      }
+    },
+    "nets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "pins"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "$ref": "#/$defs/label" },
+          "pins": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "type": "string", "pattern": "^[^.\\s]+\\.[^.\\s]+$" }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "label": { "type": "string", "pattern": "\\S" },
+    "id": { "type": "string", "pattern": "^[^.\\s]+$" }
+  }
+}
