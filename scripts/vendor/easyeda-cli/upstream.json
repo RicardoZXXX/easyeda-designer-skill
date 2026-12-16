@@ -1,0 +1,10 @@
+{
+  "repository": "https://github.com/easyeda/easyeda-cli-skill",
+  "commit": "0bbcd31e0903db6b4ca2db35129d8a68fea27bb0",
+  "files": {
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "detect-easyeda-cli.cmd": "11afb5e0b89029ae88921040473c21c961fb3bf9767ff2011ce164f6e5360edf",
+    "detect-easyeda-cli.ps1": "07b6adef510c677bc4cb5d8cfce0142e8ec1b93c9134b533821c2a9b99873ec3",
+    "detect-easyeda-cli.sh": "e3b009ef37490858f9610e864ae80c237bef7282cec75f44e977e631f44167cc"
+  }
+}
