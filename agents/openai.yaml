@@ -1,0 +1,4 @@
+interface:
+  display_name: "EasyEDA Designer"
+  short_description: "规划嘉立创 EDA 原理图与 PCB，检查引脚、网络连接和设计交付结果"
+  default_prompt: "请用 $easyeda-designer 梳理设计要求并核对预期连接，操作嘉立创 EDA 前确认目标工程。"
