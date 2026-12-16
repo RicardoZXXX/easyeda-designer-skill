@@ -1,0 +1,5 @@
+* text=auto eol=lf
+# Preserve official files byte-for-byte, including native line endings and BOMs.
+scripts/vendor/easyeda-cli/detect-easyeda-cli.* -text
+scripts/vendor/easyeda-cli/LICENSE -text
+LICENSE -text
